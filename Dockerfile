@@ -26,3 +26,6 @@ RUN groupadd -g 7777 nerdz && \
         gpasswd -a www-data nerdz
 RUN grep -rlZ "group = www-data" /usr/local/etc/php-fpm.d | \
         xargs -0 -l sed -i -e 's/group = www-data/group = nerdz/g'
+
+# Production error handling: log errors (to docker logs), never display them
+COPY conf.d/zz-nerdz.ini /usr/local/etc/php/conf.d/zz-nerdz.ini
