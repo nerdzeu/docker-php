@@ -1,0 +1,5 @@
+# Accepted findings of ci/trivy-config.sh and ci/scan.sh, each with its reason.
+
+# DS-0002, no USER: the php-fpm master runs as root and its workers as www-data
+# (group nerdz), as in the official php images.
+DS-0002

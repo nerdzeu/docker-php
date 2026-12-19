@@ -33,3 +33,7 @@ foreach (glob("/conf.d/*.ini") as $file) {
 }
 exit($failed ? 1 : 0);'
 echo "ok"
+
+# Dockerfile best practices, without building (images are built only on release)
+step "Dockerfile: trivy config"
+ci/trivy-config.sh
