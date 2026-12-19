@@ -1,5 +1,5 @@
 FROM php:8.6.0-fpm
-MAINTAINER Paolo Galeone <nessuno@nerdz.eu>
+LABEL maintainer="Paolo Galeone <nessuno@nerdz.eu>"
 
 RUN apt-get update && apt-get install -y \
         libfreetype6-dev \
