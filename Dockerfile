@@ -1,7 +1,9 @@
 FROM php:8.6.0-fpm
 LABEL maintainer="Paolo Galeone <nessuno@nerdz.eu>"
 
-RUN apt-get update && apt-get install -y \
+# upgrade: the security updates Debian published after the base image was built
+# hadolint ignore=DL3008
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
         libfreetype6-dev \
         libjpeg62-turbo-dev \
         libpng-dev \
