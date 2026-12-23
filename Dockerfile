@@ -46,3 +46,6 @@ RUN grep -rlZ "group = www-data" /usr/local/etc/php-fpm.d | \
 
 # Production error handling: log errors (to docker logs), never display them
 COPY conf.d/zz-nerdz.ini /usr/local/etc/php/conf.d/zz-nerdz.ini
+
+# The size of the php-fpm pool
+COPY conf.d/zz-nerdz-fpm.conf /usr/local/etc/php-fpm.d/zz-nerdz.conf
